@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameVerse - Portal de Jogos Online</title>
+    <style>
+        /* ===== ESTILOS GERAIS ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a1a2e;
+            --secondary-color: #16213e;
+            --accent-color: #0f3460;
+            --highlight-color: #e94560;
+            --text-light: #eaeaea;
+            --success-color: #00d4ff;
+            --warning-color: #ffa500;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--highlight-color);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--highlight-color), var(--success-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--highlight-color);
+        }
+
+        .btn-login, .btn-register {
+            padding: 0.6rem 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-login {
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--highlight-color);
+            margin-right: 10px;
+        }
+
+        .btn-register {
+            background: var(--highlight-color);
+            color: white;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            padding: 6rem 2rem;
+            text-align: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, var(--highlight-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #b0b0b0;
+            margin-bottom: 2rem;
+        }
+
+        /* ===== GRID DE JOGOS ===== */
+        .games-section {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--highlight-color);
+            padding-left: 15px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .game-card {
+            background: var(--accent-color);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--highlight-color);
+        }
+
+        .game-thumb {
+            height: 200px;
+            background: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .game-info {
+            padding: 1.5rem;
+        }
+
+        .btn-play {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--highlight-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        /* ===== RANKING ===== */
+        .ranking-section {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .ranking-table {
+            width: 100%;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            border-collapse: collapse;
+            overflow: hidden;
+        }
+
+        .ranking-table th, .ranking-table td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .ranking-table th {
+            background: var(--accent-color);
+            color: var(--highlight-color);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            padding: 4rem 2rem;
+            background: #0a0a1a;
+            text-align: center;
+            border-top: 2px solid var(--highlight-color);
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">🎮 GameVerse</div>
+            <nav>
+                <a href="#">Início</a>
+                <a href="#">Jogos</a>
+                <a href="#">Categorias</a>
+                <a href="#">Ranking</a>
+            </nav>
+            <div>
+                <button class="btn-login">Entrar</button>
+                <button class="btn-register">Cadastrar</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Sua Jornada Gamer Começa Aqui</h1>
+        <p>Acesse os melhores jogos casuais e competitivos diretamente do seu navegador.</p>
+        <button class="btn-register" style="padding: 1rem 2rem; font-size: 1.1rem;">Explorar Agora</button>
+    </section>
+
+    <section class="games-section">
+        <h2 class="section-title">Jogos em Destaque</h2>
+        <div class="games-grid">
+            <div class="game-card">
+                <div class="game-thumb">🚀</div>
+                <div class="game-info">
+                    <h3>Cosmic Adventure</h3>
+                    <p>Explore o universo em busca de tesouros perdidos.</p>
+                    <button class="btn-play">JOGAR AGORA</button>
+                </div>
+            </div>
+            <div class="game-card">
+                <div class="game-thumb">⚔️</div>
+                <div class="game-info">
+                    <h3>Knight's Quest</h3>
+                    <p>Um RPG clássico de ação e muita estratégia.</p>
+                    <button class="btn-play">JOGAR AGORA</button>
+                </div>
+            </div>
+            <div class="game-card">
+                <div class="game-thumb">🏎️</div>
+                <div class="game-info">
+                    <h3>Neon Racer</h3>
+                    <p>Velocidade máxima em pistas futuristas.</p>
+                    <button class="btn-play">JOGAR AGORA</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ranking-section">
+        <h2 class="section-title">Top Jogadores</h2>
+        <table class="ranking-table">
+            <thead>
+                <tr>
+                    <th>Posição</th>
+                    <th>Jogador</th>
+                    <th>Pontuação</th>
+                    <th>Nível</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1º</td>
+                    <td>ProGamer_99</td>
+                    <td>1.250.000</td>
+                    <td>Lendário</td>
+                </tr>
+                <tr>
+                    <td>2º</td>
+                    <td>ShadowStrike</td>
+                    <td>1.120.500</td>
+                    <td>Mestre</td>
+                </tr>
+                <tr>
+                    <td>3º</td>
+                    <td>CyberQueen</td>
+                    <td>980.000</td>
+                    <td>Elite</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 GameVerse - Todos os direitos reservados.</p>
+        <p style="color: #666; margin-top: 10px;">A melhor plataforma de jogos online do Brasil.</p>
+    </footer>
+
+    <script>
+        // Interatividade simples
+        document.querySelectorAll('.btn-play').forEach(button => {
+            button.addEventListener('click', () => {
+                alert('Carregando o jogo... Prepare-se!');
+            });
+        });
+
+        // Efeito de scroll suave
+        console.log("Sistema GameVerse carregado com sucesso!");
+    </script>
+</body>
+</html>
